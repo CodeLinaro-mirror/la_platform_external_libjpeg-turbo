@@ -285,6 +285,7 @@ cc_library {
     host_supported: true,
     vendor_available: true,
     product_available: true,
+    double_loadable: true,
     defaults: ["libjpeg-defaults"],
     export_include_dirs: ["."],
     target: {
