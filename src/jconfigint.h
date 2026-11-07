@@ -37,12 +37,14 @@
 /* Version number of package */
 #define VERSION  "3.1.0"
 
-/* The size of `size_t', as computed by sizeof. */
+/* The size of `size_t', determined from its standard maximum value. */
 #include <stdint.h>
-#if __WORDSIZE==64 || defined(_WIN64)
+#if SIZE_MAX == UINT64_MAX
 #define SIZEOF_SIZE_T  8
-#else
+#elif SIZE_MAX == UINT32_MAX
 #define SIZEOF_SIZE_T  4
+#else
+#error Unsupported size_t width
 #endif
 
 /* Define if your compiler has __builtin_ctzl() and sizeof(unsigned long) == sizeof(size_t). */
@@ -84,4 +86,3 @@
 #ifndef BITS_IN_JSAMPLE
 #define BITS_IN_JSAMPLE  8      /* use 8 or 12 */
 #endif
-
